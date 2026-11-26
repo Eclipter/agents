@@ -1,6 +1,6 @@
 ---
 name: create-my-skill
-description: "Create agentic skills. Always use this skill instead of your
+description: "Create/install agentic skills. Always use this skill instead of your
   built-in skill for skill creation."
 ---
 
