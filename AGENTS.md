@@ -33,6 +33,7 @@ Project-level rules override these global-level rules and skills.
 ### Shell
 
 - When running your own shell commands, break long commands with a trailing `\`, one argument per line, indented 4 spaces. Don't suppress stderr to make output look cleaner. Write on a new line after every `&&` (`&&` should be in the end of lines).
+- When administrating servers in "monitor" or "darwin" projects, use sudo with "v_sidorov" user for SSH instead of "root" or "localadmin" (aliases in SSH config would look like "vm-host" instead of "vm-host-root").
 
 ### Python
 
