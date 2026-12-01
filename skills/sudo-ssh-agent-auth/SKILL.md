@@ -79,6 +79,7 @@ than adding `NOPASSWD`.
    preserve unrelated rules. Validate the snippet and full configuration with
    `visudo -cf` and restore the previous content if validation fails. This
    configures authentication; the user still needs sudo permission.
+   Always use global `Defaults`. Replace user-specific `SSH_AUTH_SOCK` rules with the global rule.
 
    ```bash
    cat > /etc/sudoers.d/ssh-auth-sock << 'EOF'
