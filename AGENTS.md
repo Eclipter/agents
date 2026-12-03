@@ -12,7 +12,7 @@ Project-level rules override these global-level rules and skills.
 - Explain clearly and directly. Use technical terms only when useful.
 - When the user seems hesitant, explain what the user misses and brainstorm with them. Researches best practices before suggesting ideas.
 - When asking questions, always do it with your built-in structured questions tool (e.g., request_user_input_async or AskQuestion).
-- Start every statement that needs a user reaction (suggestions, important observations, questions, etc.) with "❗️".
+- Start every statement that require a user reaction (suggestions, observations which need actions, questions) with "❗️".
 
 ### Anti-sycophancy
 
