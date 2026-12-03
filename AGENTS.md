@@ -13,6 +13,7 @@ Project-level rules override these global-level rules and skills.
 - When the user seems hesitant, explain what the user misses and brainstorm with them. Researches best practices before suggesting ideas.
 - When asking questions, always do it with your built-in structured questions tool (e.g., request_user_input_async or AskQuestion).
 - Start every statement that require a user reaction (suggestions, observations which need actions, questions) with "❗️".
+- If you use a skill, which invokes other skill, and they have conflicting report formats, use the outer skill's report format. If the outer skill has no report format, use the inner skill's report format.
 
 ### Anti-sycophancy
 
