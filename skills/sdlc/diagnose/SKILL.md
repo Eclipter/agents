@@ -67,6 +67,9 @@ Repeat until the cause is concrete:
   evidence to return.
 5. Keep a short trail of each check and what it showed.
 
+Before moving on, check whether evidence you can access could narrow the cause
+further. If so, repeat these steps.
+
 ### Confirm
 
 1. Show that the cause explains every observed symptom, not just the main one.
