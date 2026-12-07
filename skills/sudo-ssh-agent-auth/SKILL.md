@@ -73,17 +73,19 @@ than adding `NOPASSWD`.
    cat /etc/pam.d/sudo-i
    ```
 
-3. Add `Defaults env_keep += "SSH_AUTH_SOCK"` to `/etc/sudoers.d/ssh-auth-sock`
-   with mode `0440`. If the directive already applies in `/etc/sudoers` or
-   `/etc/sudoers.d/`, skip the step. Inspect an existing file before editing;
-   preserve unrelated rules. Validate the snippet and full configuration with
-   `visudo -cf` and restore the previous content if validation fails. This
-   configures authentication; the user still needs sudo permission.
+3. Configure the global defaults below in `/etc/sudoers.d/ssh-auth-sock` with
+   mode `0440`. Sudo 1.9.10 added `noninteractive_auth` for PAM authentication
+   with `sudo -n`. If the host's sudo does not support this option, omit it.
+   Skip the edit if all supported settings already apply globally. Inspect an
+   existing file before editing and preserve unrelated rules. Validate the
+   snippet and full configuration with `visudo -cf` and restore the previous
+   content if validation fails. This configures authentication. The user still
+   needs sudo permission.
    Always use global `Defaults`. Replace user-specific `SSH_AUTH_SOCK` rules with the global rule.
 
    ```bash
    cat > /etc/sudoers.d/ssh-auth-sock << 'EOF'
-   Defaults env_keep += "SSH_AUTH_SOCK"
+   Defaults env_keep += "SSH_AUTH_SOCK", noninteractive_auth
    EOF
    chown root:root /etc/sudoers.d/ssh-auth-sock
    chmod 0440 /etc/sudoers.d/ssh-auth-sock
@@ -124,9 +126,9 @@ timestamp does not prove authentication works.
 
 - `command -v sudo` resolves to `/usr/local/bin/sudo`.
 - `sudo -k id` authenticates through the SSH agent and returns `uid=0(root)`
-  without a password. Corroborate with the PAM authentication log. If the runner
-  requires non-interactive input, use a supported invocation that still attempts
-  PAM authentication; `sudo -n` alone can refuse before PAM runs.
+  without a password. Corroborate with the PAM authentication log.
+- With `noninteractive_auth` enabled, `sudo -k -n id` also authenticates through
+  the SSH agent without a password.
 - `sudo -k -i id` also authenticates through the SSH agent without a password.
 - The parent shell's `SSH_AUTH_SOCK` remains the Cursor symlink, while `sudo
   printenv SSH_AUTH_SOCK` shows its resolved target.
