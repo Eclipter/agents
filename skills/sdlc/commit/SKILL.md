@@ -19,7 +19,7 @@ follow that workflow's preparation instead.
   uncommitted changes, stop and report.
 3. Fast-forward if behind.
 
-### Commit
+### Make a commit
 
 1. Inspect `git status --short`, staged and unstaged diffs, and untracked files.
   Stage only changes in the requested scope. Preserve unrelated work and its
