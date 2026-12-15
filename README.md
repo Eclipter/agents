@@ -70,7 +70,16 @@ Shows one representative assignment; independent assignments can run concurrentl
 
 ## Instructions for agents
 
-Skills and `AGENTS.md` define agent behavior. Classify commits by their effect, not the `.md` extension. Use `fix` or `feat` for behavior changes and `docs` only for explanatory changes. A `.md` file alone does not exempt a change from applicable review or validation.
+Skills and `AGENTS.md` define agent behavior. Classify commits by the effect
+of the diff. Use `feat` or `fix` when agent behavior changes, `docs` when an
+explanation changes, and `chore` for housekeeping that preserves behavior
+and meaning. Renaming a workflow heading while preserving its meaning is
+`chore`, including in `SKILL.md`. A `.md` file alone does not exempt a change
+from applicable review or validation.
+
+When rewriting history to fix commit types, review the final diff of
+every rewritten commit and justify each remaining `docs:` subject
+before pushing.
 
 Agents work on `main` and commit on `main`.
 
