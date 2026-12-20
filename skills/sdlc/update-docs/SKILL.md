@@ -67,9 +67,9 @@ Look for:
 - Docstrings and JSDoc of the public API, when they diverge from signatures you
   are already reading
 
-If the scope has more than 15 files, split the work across parallel `explore`
-subagents by module or documentation directory. Each subagent verifies its slice
-and returns a list of discrepancies with evidence.
+For more than 15 files, review one module or directory yourself. Follow
+`subagents` to delegate independent modules or directories to `explore` agents
+in parallel. Each agent returns discrepancies with evidence.
 
 ### Establish the style convention
 

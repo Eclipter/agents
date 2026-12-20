@@ -62,9 +62,9 @@ Repeat until the cause is concrete:
   what it rules out.
 3. Compare with a working case when one exists: another machine, an older commit
   (`git bisect`), other input, a clean config.
-4. When several suspects remain that can be checked independently, run one
-  subagent per suspect in parallel, each with the symptom, its suspect, and what
-  evidence to return.
+4. Check one suspect yourself. For independent checks that can run alongside
+  yours, give each subagent the symptom, its suspect, and what evidence to
+  return.
 5. Keep a short trail of each check and what it showed.
 
 Before moving on, check whether evidence you can access could narrow the cause

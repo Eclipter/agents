@@ -13,7 +13,7 @@ description: "Use for any change."
   silently and do not push it to the final report. Ask all open questions in one
   call when you can, and as early as you can. Do not ask about what the code or
   the repository already answers.
-- Use subagents for main subtasks, following `subagents`.
+- Follow `subagents` when delegating independent work in parallel.
 - **Do not guess scope.** The task is what the plan item or the prompt says.
   Extra features, drive-by refactors, and unrelated cleanups stay out of the
   commit; if any look worth doing, ask the user.

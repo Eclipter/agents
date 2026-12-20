@@ -1,7 +1,6 @@
 ---
 name: loop
-description: "Work through a project plan or todo list by launching subagents
-  with `implement` or `fix`."
+description: "Work through a project plan or todo list using `implement` or `fix`."
 ---
 
 # Loop
@@ -9,7 +8,8 @@ description: "Work through a project plan or todo list by launching subagents
 ## Principles
 
 Own the scheduling and integration of plan tasks until no actionable work
-remains. Delegate each concrete task to a subagent using `implement` or `fix`.
+remains. Use `implement` or `fix` for each task. Keep one task for yourself and
+delegate only independent work that can run alongside it under `subagents`.
 Invoking `loop` authorizes task selection within the requested plan scope.
 
 ## Workflow
@@ -58,17 +58,15 @@ evidence; ask about an unresolved product decision instead of deadlocking.
 Choose the largest set of ready tasks that can safely run together within the
 available agent capacity and any user-specified parallelism cap. Account for the
 coordinator, existing agents, and capacity workers need for their own
-delegation. Follow `subagents` for model selection and delegation; use only
-model identifiers actually supported by the current tool. If its preferred model
-is unavailable, use a supported non-top-tier fallback and state the
-substitution.
+delegation. Follow `subagents` for model selection. If the requested model
+is unavailable, use a supported fallback and state the substitution.
 
 Tasks are independent only when they need no unfinished result from each other,
 cannot reasonably obsolete each other, and can be integrated without competing
 changes to the same behavior or shared contract. Serialize overlapping code
 changes unless their separation is clear. Shared plan edits alone can be
 reconciled during integration. Do not split one task artificially to fill slots.
-If only one task is safe, launch one.
+If only one task is ready, do it yourself.
 
 ### Dispatch concrete assignments
 
@@ -107,7 +105,7 @@ or release completed agents before dispatching more work.
 
 ### Reassess and integrate
 
-Wait through the subagent tools and handle each result as it arrives. Continue
+Handle results as they arrive. Follow `subagents` when waiting. Continue
 independent work while a worker needs a decision. Surface unresolved questions
 through the structured questions tool with the concrete choices and evidence;
 never answer a required user approval on the user's behalf. Follow the called
@@ -128,12 +126,12 @@ preserve any useful work; do not erase unreviewed changes.
 
 Revisit each held task after its blocking work is integrated. Verify whether its
 acceptance criteria are already satisfied or its target has been removed.
-Complete it only with evidence; otherwise dispatch the remaining work. Record
+Complete it only with evidence; otherwise schedule the remaining work. Record
 why an item was superseded using the project's plan conventions, without
 claiming it was implemented or silently deleting unfinished work.
 
-Investigate failures before retrying. Follow `subagents` for reasoning-related
-retries; do not repeatedly relaunch an unchanged failing assignment. Preserve
+Investigate failures before retrying. Follow `subagents` for retries and
+avoid repeating an unchanged failing assignment. Preserve
 blocked tasks and continue independent ones. Add newly discovered follow-ups
 only with the authorization required by `implement`.
 

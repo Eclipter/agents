@@ -7,15 +7,13 @@ description: "Delegate subtasks to subagents."
 
 ## Principles
 
-- Pick the model by the tool you run in:
-  - Codex (ChatGPT): GPT-6.2 Sol Medium.
-  - Cursor: Grok 4.7 Medium.
-- Never use the top tier models for subagents.
+- Delegate only independent tasks that run in parallel with your own work.
+  If you need the result to proceed, do the task yourself. Apply the same
+  rule to nested subagents and retries.
+- In ChatGPT (Codex), use `gpt-6.3-astra` with `medium` reasoning effort.
+  Set `fork_turns="none"` when specifying the model and effort.
 - Use regular speed.
-- Relaunch the subagent with maximum reasoning level available in case the
-  subagent failed and you feel that it happened because of lack of reasoning.
 - Give subagents narrow tasks and only the context they need.
-- Nested subagents are allowed.
 
 ## Workflow
 

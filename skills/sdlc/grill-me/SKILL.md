@@ -14,8 +14,9 @@ Interview the user until you reach a shared understanding. Map the plan as a
 The **frontier** contains decisions whose prerequisites are settled: questions
 you can ask now without guessing at answers you have not heard.
 
-Find facts yourself; leave decisions to the user. When a question needs an
-environment fact (filesystem, tools, etc.), dispatch a subagent to find it.
+Leave decisions to the user. Check environment facts yourself.
+Delegate a lookup under `subagents` only
+when you can ask independent questions while it runs.
 Treat a running exploration as an unsettled prerequisite. Ask the rest of the
 frontier while only its dependent questions wait.
 

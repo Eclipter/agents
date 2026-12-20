@@ -13,7 +13,7 @@ sequenceDiagram
   U->>L: Work through plan
   loop While actionable tasks remain
     alt Broken existing behavior
-      L->>F: Delegate bug
+      L->>F: Fix bug
       F->>D: Find root cause
       D-->>F: Cause, remedy, unresolved checks
       alt Cause outside project control
@@ -22,7 +22,7 @@ sequenceDiagram
         F->>I: Implement root-cause fix
       end
     else Planned change
-      L->>I: Delegate implementation
+      L->>I: Implement change
     end
     opt Planned change or fixable cause
       I->>R: Review changes
