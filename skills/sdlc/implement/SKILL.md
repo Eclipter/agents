@@ -150,6 +150,18 @@ Also update the plan:
 - Use `commit` for this batch only. The subject describes the change to the
   system, not the plan item number.
 
+### Merge
+
+- Skip the step if there's no git repo.
+- Find out `<branch>`. It can be (from the biggest priority to the least; subtle
+  name variations are acceptable):
+  - "eclipter" or "vladimir-sidorov".
+  - "dev".
+  - "main" (choose only if there is no "dev").
+- If the main checkout has uncommitted changes, stash them, merge and then pop.
+- Squash-merge your branch into `<branch>`.
+- Remove your working git branch and git worktree.
+
 ### Report
 
 Report with the following format (this format is obligatory even for small
@@ -163,26 +175,3 @@ commits; prioritize the format over brevity requirements):
 
 - ❌ **Not checked:** — what was skipped and why. Don't mention steps that were
   skipped because of project rules.
-
-### Merge
-
-- Skip the step if there's no git repo.
-- Find out `<branch>`. It can be (from the biggest priority to the least; subtle
-  name variations are acceptable):
-  - "eclipter" or "vladimir-sidorov".
-  - "dev".
-  - "main" (choose only if there is no "dev").
-- Ask the user:
-  - Question: **Review the `<your-working-branch>` branch. The commit `<explain
-    what the commit does in plain words, from the operational point of view>`**.
-  - Answer options: "Merge into `<selected-branch>`" and the "type
-    another answer" default one.
-  - No need to justify your question by explaining that it's said here to ask
-    the user.
-  - Stop your work until the user answers.
-  - Repeat the workflow in your worktree until the user selects to merge.
-  - Skip the question if there are no changes in the app itself (only docs,
-    etc.).
-- If the main checkout has uncommitted changes, stash them, merge and then pop.
-- Squash-merge your branch into `<branch>`.
-- Remove your working git branch and git worktree.
