@@ -28,6 +28,7 @@ Project-level rules override these global-level rules and skills.
 - When using a skill, always say "❇️ USED SKILLS: <skill 1>, <skill 2>, ...".
 - Don't use sudo when running as root.
 - Only when running privileged shell commands locally on the MacBook, use plain `sudo` without `-n`; allow its normal authentication flow instead of using AppleScript's `with administrator privileges`. This rule does not apply to remote hosts or other machines.
+- When using 1Password CLI (`op`), try to minimize a number of independent processes with it, so the user isn't asked for authentication every time you call `op`.
 - When changing or adding code, write comments in English, and only where you change or add code. Leave existing comments as they are. If the changed block already has a Russian comment, don't rewrite it; write new comments in English.
 - Don't leave comments about revisions like "the setup guide has been retired from the wiki". Comments are about now, don't try to make them a git history.
 
